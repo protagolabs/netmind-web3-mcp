@@ -8,11 +8,16 @@ src/netmind_web3_mcp/
 ├── server.py                # Main server file (registers tools and starts service)
 └── tools/                   # Tools module directory
     ├── __init__.py          # Tools package exports
-    ├── backend/             # Backend API data source
+    ├── navigator/           # Navigator API data source
     │   ├── __init__.py
     │   ├── config.py        # Configuration management
     │   ├── token_address.py # Token address query tool
-    │   └── news.py          # News query tool
+    │   ├── news.py          # News query tool
+    │   └── investment.py    # Investment pool tool
+    ├── aero/                # Aero API data source
+    │   ├── __init__.py
+    │   ├── config.py        # Configuration management
+    │   └── vote_pools.py    # Vote pools query tool
     ├── coingecko/           # CoinGecko API data source
     │   ├── __init__.py
     │   ├── config.py        # Configuration & concurrency control
@@ -50,7 +55,7 @@ To add a new data source, simply:
 
 ## Configuration Details
 
-### Backend Configuration (`tools/backend/config.py`)
+### Navigator Configuration (`tools/navigator/config.py`)
 
 **Environment Variables**:
 - `BACKEND_BASE_URL` (required): Backend API base URL
@@ -58,6 +63,16 @@ To add a new data source, simply:
 
 **Features**:
 - Validates backend URL configuration
+- Manages request timeout settings
+
+### Aero Configuration (`tools/aero/config.py`)
+
+**Environment Variables**:
+- `BACKEND_AERO_URL` (required): Aero API base URL
+- `BACKEND_TIMEOUT` (optional): Request timeout, default 10.0 seconds
+
+**Features**:
+- Validates Aero URL configuration
 - Manages request timeout settings
 
 ### CoinGecko Configuration (`tools/coingecko/config.py`)

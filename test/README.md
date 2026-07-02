@@ -45,6 +45,7 @@ This directory contains test cases for the Netmind Web3 MCP server, organized by
 All tests require the following environment variables to be set:
 
 - `BACKEND_BASE_URL`: Backend API base URL (domain only, route path is appended in code)
+- `BACKEND_AERO_URL`: Aero API base URL (domain only, route path is appended in code)
 - `COINGECKO_API_KEY`: CoinGecko Pro API key
 
 **All environment variables should be configured in the `.env` file in the project root.**
@@ -57,6 +58,7 @@ All tests require the following environment variables to be set:
 2. Edit `.env` and fill in your actual values:
    ```bash
    BACKEND_BASE_URL=https://your-backend-api.com
+   BACKEND_AERO_URL=https://your-aero-api.com
    COINGECKO_API_KEY=CG-your-actual-api-key
    ```
 
@@ -124,4 +126,3 @@ MCP_SSE_URL=https://your-server.com/sse python test/test_sse.py
 - stdio tests automatically start the server as a subprocess
 - Edit `SSE_URL` in `test_sse.py` to switch between local and remote servers
 - All tests use the same test data and should produce similar results
-

@@ -29,13 +29,12 @@ load_env_file(project_root=project_root)
 # Configuration: Edit this URL to point to your SSE server
 # ============================================================================
 # Default: Local server
-SSE_URL = "http://frps.netmind.ai:6027/sse"
+SSE_URL = "http://127.0.0.1:8000/sse"
 
 # Uncomment and set for remote server:
 # SSE_URL = "https://your-remote-server.com/sse"
+#SSE_URL = "http://frps.netmind.ai:6027/sse"
 
-# Or use environment variable to override:
-SSE_URL = os.environ.get("MCP_SSE_URL", SSE_URL)
 # ============================================================================
 
 def get_auth_headers() -> dict[str, str]:
@@ -115,15 +114,19 @@ async def main():
                 # Test cases
                 test_cases = [
                     {
-                        "name": "query_sugar_get_pool_list",
+                        "name": "query aero vote pools",
+                        "tool": "query_aero_vote_pools",
+                        "args": {
+                        },
+                    },
+                    {
+                        "name": "query sugar pools",
                         "tool": "query_sugar_get_pool_list",
                         "args": {
-                            "lp": "0x1524a14c55f097bb54f0b24383f3ae3e3743804a",
-                            "chainId": "8453",
-                            "use_cache": False
-                        },
+                        }
                     }
-                ]
+                ]       
+                
                 
                 for test_case in test_cases:
                     try:

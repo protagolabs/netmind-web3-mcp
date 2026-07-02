@@ -1,4 +1,4 @@
-"""Backend API data source package."""
+"""Navigator API data source package."""
 
 from .config import BackendConfig
 from .token_address import query_token_addressList
@@ -11,4 +11,3 @@ __all__ = [
     "query_reply_by_news_summary",
     "query_investment_pool_json",
 ]
-

@@ -29,6 +29,7 @@ All environment variables should be configured in the `.env` file in the project
 **Required:**
 
 - `BACKEND_BASE_URL`: The backend base URL (domain only, route path is appended in code).
+- `BACKEND_AERO_URL`: The Aero API base URL (domain only, route path is appended in code).
 - `COINGECKO_API_KEY`: CoinGecko Pro API Key (format: CG-xxxxx).
 - `SUGAR_PK`: Private key for the Sugar service (required for Sugar tools).
 - `SUGAR_RPC_URI_8453`: RPC URI for Base chain (required for Sugar tools).
@@ -86,6 +87,7 @@ For stdio transport (local development):
     "netmind-web3-mcp": {
       "env": {
         "BACKEND_BASE_URL": "***",
+        "BACKEND_AERO_URL": "***",
         "COINGECKO_API_KEY": "***",
         "MCP_TRANSPORT": "stdio"
       },

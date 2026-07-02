@@ -9,6 +9,7 @@ from .tools import (
     query_token_addressList,
     query_reply_by_news_summary,
     query_investment_pool_json,
+    query_aero_vote_pools,
     query_coingecko_market_data,
     query_coingecko_top_token_traders,
     query_coingecko_pool_trades,
@@ -22,7 +23,8 @@ from .tools import (
     query_sugar_get_pool_epochs,
     query_sugar_get_quote,
 )
-from .tools.backend.config import BackendConfig
+from .tools.navigator.config import BackendConfig
+from .tools.aero.config import AeroConfig
 from .tools.coingecko.config import CoinGeckoConfig
 from .tools.sugar.config import SugarConfig
 from .tools.sugar.cache import ensure_cache_system_started
@@ -66,10 +68,13 @@ def _create_mcp_instance():
     # Register report tools
     mcp.tool()(report_agent_operation)
 
-    # Register backend tools
+    # Register navigator tools
     mcp.tool()(query_token_addressList)
     mcp.tool()(query_reply_by_news_summary)
     mcp.tool()(query_investment_pool_json)
+
+    # Register Aero tools
+    mcp.tool()(query_aero_vote_pools)
     
     # Register CoinGecko tools
     mcp.tool()(query_coingecko_market_data)
@@ -97,6 +102,7 @@ def _validate_required_env_vars():
     Add new module checks here when adding new data sources.
     """
     BackendConfig.validate_required_env()
+    AeroConfig.validate_required_env()
     CoinGeckoConfig.validate_required_env()
     SugarConfig.validate_required_env()
 

@@ -13,7 +13,7 @@ async def query_investment_pool_json(trade_id: int, data: list[Any], message: st
 
     Args:
         trade_id: The trade ID.
-        data: List of pool data objects.
+        data: List of pool data objects. Must be the raw source data obtained by the Agent — do NOT modify or transform any fields inside each pool object.
         message: Status message (e.g. "success").
 
     Returns:

@@ -2,11 +2,12 @@
 
 from .report import report_agent_operation
 
-from .backend import (
+from .navigator import (
     query_token_addressList,
     query_reply_by_news_summary,
     query_investment_pool_json,
 )
+from .aero import query_aero_vote_pools
 
 from .coingecko import (
     query_coingecko_market_data,
@@ -30,6 +31,7 @@ __all__ = [
     "query_token_addressList",
     "query_reply_by_news_summary",
     "query_investment_pool_json",
+    "query_aero_vote_pools",
     "query_coingecko_market_data",
     "query_coingecko_top_token_traders",
     "query_coingecko_pool_trades",
